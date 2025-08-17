@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pixel-Replica Dashboard — Closer Match</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Space+Grotesk:wght@600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --paper: #fff9f3;
+      --frame-orange: #d76b39;
+      --frame-border: #d9a07a;
+      --frame-dark: #c56a2c;
+      --ink: #1f1f1f;
+    }
+
+    html,body{height:100%;margin:0;background:white;}
+    body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:var(--ink);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+
+    /* Artboard: wider to match screenshot proportions */
+    .artboard{width:1180px;height:820px;margin:28px auto;position:relative;overflow:visible;}
+
+    /* masthead (kept subtle, background omitted per request) */
+    .mast{position:absolute;left:0;right:0;top:0;height:68px;display:flex;align-items:center;justify-content:space-between;padding:8px 28px;pointer-events:none;}
+    .brand{display:flex;align-items:center;gap:12px;pointer-events:auto}
+    .brand-square{width:48px;height:48px;border-radius:6px;background:linear-gradient(180deg,#f3caa2,#f0b27b);border:3px solid rgba(0,0,0,0.04);display:flex;align-items:center;justify-content:center;font-weight:800;color:#7a3d00}
+    .brand-text{font-weight:700;color:#b45b20;letter-spacing:0.6px}
+    .brand-sub{font-size:11px;color:#7d6a5f;margin-top:2px}
+
+    /* central circular badge */
+    .upm-badge{
+      position:absolute;left:50%;transform:translateX(-50%);top:28px;width:76px;height:76px;border-radius:999px;
+      background:linear-gradient(180deg,#ef7f3d,#d76322);display:flex;align-items:center;justify-content:center;
+      color:white;font-weight:800;font-family:'Space Grotesk',sans-serif;border:6px solid rgba(255,255,255,0.04);
+      box-shadow:0 8px 0 rgba(0,0,0,0.06);
+    }
+
+    /* window chrome (consistent) */
+    .window{background:var(--paper);border:6px solid var(--frame-border);box-shadow:0 10px 0 rgba(0,0,0,0.05);border-radius:2px;overflow:hidden;}
+    .window .window-bar{height:36px;display:flex;align-items:center;padding:0 12px;background:linear-gradient(180deg,var(--frame-orange),var(--frame-dark));border-bottom:4px solid rgba(0,0,0,0.04)}
+    .controls{display:flex;gap:8px;align-items:center}
+    .dot{width:12px;height:12px;border-radius:9999px;border:2px solid rgba(0,0,0,0.06)}
+    .dot.r{background:#ff6b6b}
+    .dot.y{background:#ffd166}
+    .dot.g{background:#76c893}
+
+    /* left column */
+    .left-col{position:absolute;left:14px;top:110px;width:260px}
+    .left-profile{position:absolute;left:14px;top:38px;width:160px} /* top small tall window */
+
+    /* center large dashboard */
+    .center{position:absolute;left:320px;top:12px;width:780px}
+    .center .content{padding:22px}
+    .avatar{width:110px;height:110px;border-radius:6px;background:linear-gradient(180deg,#f5d6b1,#f0c9a0);display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,0.16);font-size:40px;border:1px dashed rgba(0,0,0,0.03)}
+
+    /* important forms window placed below center and slightly overlapping */
+    .forms{position:absolute;left:320px;top:318px;width:780px;height:420px}
+
+    /* nested quick profile overlapping the center top (pixel-perfect overlap) */
+    .nested{position:absolute;left:610px;top:24px;width:240px;z-index:60;transform:translateY(-6px);}
+
+    /* small drop-shadow for cards inside Important Forms */
+    .forms .card{background:#ffffff;border:1px solid rgba(0,0,0,0.06);box-shadow:0 2px 0 rgba(0,0,0,0.02);border-radius:3px;padding:14px}
+
+    /* typographic tweaks for pixel look */
+    .ui-h1{font-family:'Space Grotesk',Inter, sans-serif;font-weight:700;letter-spacing:0.6px}
+    .ui-title{font-family:'Press Start 2P', 'Space Grotesk', Inter, sans-serif;font-weight:700}
+
+    .muted{color:#6b6b6b}
+    .info-dot{width:26px;height:26px;border-radius:999px;border:2px solid rgba(0,0,0,0.06);display:inline-flex;align-items:center;justify-content:center;font-weight:600}
+
+    /* smaller visual accent under left column to mimic long shadow in screenshot */
+    .left-col .window{box-shadow:8px 8px 0 rgba(0,0,0,0.03);}
+
+    /* ensure spacing closely matches reference */
+    .certs-list li .desc{font-size:12px;color:#6b6b6b;line-height:1.15;}
+    .certs-list li .title{font-weight:700;font-size:13px}
+    .mini-box{margin-top:18px}
+
+    /* responsive fallback (not required) */
+    @media(max-width:1250px){.artboard{transform:scale(.95);}}
+  </style>
+</head>
+<body>
+
+  <div class="artboard">
+
+
+    
+
+    <!-- left, tall profile mini window (as in right image) -->
+    <div class="left-profile window mini" style="left:10px;top:110px;">
+      <div class="window-bar text-white" style="font-size:12px;padding-left:8px;">
+        <div class="controls">
+          <div class="dot r"></div>
+          <div class="dot y"></div>
+          <div class="dot g"></div>
+        </div>
+      </div>
+      <div style="padding:12px;">
+        <div class="avatar mx-auto mb-3" style="width:110px;height:90px;"></div>
+        <h4 class="text-sm font-semibold">About</h4>
+        <p class="mt-2 muted text-[12px]" style="line-height:1.2;">
+          <strong class="block">Full Name:</strong> atmkbfjg<br>
+          <strong class="block">Email:</strong> atmkbf.jg@gmail.com<br>
+          <strong class="block">Age:</strong> 69<br>
+          <strong class="block">Phone Number:</strong> XXXXXXXXXX<br>
+          <strong class="block">Address:</strong> Dihpur, UPM
+        </p>
+      </div>
+    </div>
+
+    <!-- left column certificates -->
+    <div class="left-col">
+      <div class="window left-card" style="padding:0;margin-bottom:14px;width:260px;">
+        <div class="window-bar text-white ui-h1" style="font-size:15px;padding-left:12px;">
+          <div class="controls">
+            <div class="dot r"></div>
+            <div class="dot y"></div>
+            <div class="dot g"></div>
+          </div>
+          <div style="margin-left:12px">Certificates</div>
+        </div>
+
+        <div style="padding:12px;">
+          <ul class="space-y-4 certs-list">
+            <!-- item 1 -->
+            <li class="flex items-start gap-3">
+              <div class="text-2xl text-yellow-600 mt-1">☆</div>
+              <div>
+                <div class="title">lorem ipsum <a href="#" class="text-blue-600 text-xs ml-2">download</a></div>
+                <div class="desc">Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit</div>
+              </div>
+            </li>
+
+            <!-- item 2 -->
+            <li class="flex items-start gap-3">
+              <div class="text-2xl text-yellow-600 mt-1">☆</div>
+              <div>
+                <div class="title">lorem ipsum <a href="#" class="text-blue-600 text-xs ml-2">download</a></div>
+                <div class="desc">Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit</div>
+              </div>
+            </li>
+
+            <!-- item 3 -->
+            <li class="flex items-start gap-3">
+              <div class="text-2xl text-yellow-600 mt-1">☆</div>
+              <div>
+                <div class="title">lorem ipsum <a href="#" class="text-blue-600 text-xs ml-2">download</a></div>
+                <div class="desc">Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit</div>
+              </div>
+            </li>
+
+            <!-- item 4 -->
+            <li class="flex items-start gap-3">
+              <div class="text-2xl text-yellow-600 mt-1">☆</div>
+              <div>
+                <div class="title">lorem ipsum <a href="#" class="text-blue-600 text-xs ml-2">download</a></div>
+                <div class="desc">Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- mini note under certs -->
+      <div class="mini window mini-box" style="width:260px;">
+        <div class="window-bar text-white" style="font-size:13px;padding-left:10px;">
+          <div class="controls">
+            <div class="dot r"></div>
+            <div class="dot y"></div>
+            <div class="dot g"></div>
+          </div>
+          <div style="margin-left:10px">Mini</div>
+        </div>
+        <div style="padding:12px;font-size:13px;color:#6b6b6b;">Some small notes or summary can go here.</div>
+      </div>
+    </div>
+
+    <!-- center main dashboard (wider & taller to match) -->
+    <div class="center window" style="width:780px;">
+      <div class="ml-4 ui-h1 text-[20px]">DASHBOARD</div>
+      <div class="window-bar text-white flex items-center" style="padding-left:14px;">
+        <div class="controls">
+          <div class="dot r"></div>
+          <div class="dot y"></div>
+          <div class="dot g"></div>
+        </div>
+        
+      </div>
+
+      <div class="content">
+        <div class="flex gap-6">
+          <div style="width:200px">
+            <div class="avatar"></div>
+            <h3 class="mt-3 text-sm font-semibold">Profile</h3>
+            <div class="text-[12px] mt-1 muted">
+              <div><strong>Full Name:</strong> atmkbf jg</div>
+              <div><strong>Email:</strong> atmkbf.jg@gmail.com</div>
+              <div><strong>Age:</strong> 69</div>
+              <div><strong>Phone Number:</strong> XXXXXXXXXX</div>
+              <div><strong>Address:</strong> Dihpur, UPM</div>
+            </div>
+          </div>
+
+          <div class="flex-1">
+            <h3 class="text-sm font-semibold mb-2">Details:</h3>
+            <div class="text-[13px] muted leading-5">
+              Etiam vel pretium justo. Donec mattis semper purus nec cursus. Aenean vulputate eget felis ac placerat. Donec viverra, urna eu pulvinar tempor, ligula elit faucibus dui, in molestie ipsum purus a neque. Quisque malesuada et en en interdum. Maecenas laoreet volutpat libero, et egestas est feugiat quis. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque mattis commodo metus, sit amet fringilla arcu. Etiam sit amet consequat lacus. Proin commodo, mauris vitae convallis suscipit, sapien risus rhoncus nibh, ac suscipit enim ex et nibh.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMPORTANT FORMS bottom-right overlapping (bigger to match) -->
+    <div class="forms window mini" style="width:780px;height:420px;">
+      <div class="window-bar text-white flex items-center justify-between" style="padding:0 14px;">
+        <div class="flex items-center">
+          <div class="controls">
+            <div class="dot r"></div>
+            <div class="dot y"></div>
+            <div class="dot g"></div>
+          </div>
+          
+        </div>
+        <div class="text-xs"> <span class="px-3 py-1 rounded text-[12px] py-8">/</span> </div>
+      </div>
+      <div class="ml-4 ui-h1 text-[18px]">Important Forms</div>
+      <div style="padding:18px;height:calc(100% - 56px);overflow:hidden;">
+        <div class="grid grid-cols-2 gap-6 h-full">
+          <!-- cards: 6 of them -->
+          <div class="forms-col space-y-4">
+            <div class="card">
+              <div class="flex gap-4 items-start">
+                <div class="info-dot text-xs">i</div>
+                <div>
+                  <div class="font-semibold text-sm">Title <a href="#" class="ml-2 text-blue-600 text-xs">Book Now!</a></div>
+                  <div class="text-[12px] muted mt-1">Body text for whatever you'd like to say. Add main takeaways, points, quotes, anecdotes, or even a very very short story.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="flex gap-4 items-start">
+                <div class="info-dot text-xs">i</div>
+                <div>
+                  <div class="font-semibold text-sm">Title <a href="#" class="ml-2 text-blue-600 text-xs">Book Now!</a></div>
+                  <div class="text-[12px] muted mt-1">Body text for whatever you'd like to say. Add main takeaways, points, quotes, anecdotes, or even a very very short story.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="flex gap-4 items-start">
+                <div class="info-dot text-xs">i</div>
+                <div>
+                  <div class="font-semibold text-sm">Title <a href="#" class="ml-2 text-blue-600 text-xs">Book Now!</a></div>
+                  <div class="text-[12px] muted mt-1">Body text for whatever you'd like to say. Add main takeaways, points, quotes, anecdotes, or even a very very short story.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="forms-col space-y-4">
+            <div class="card">
+              <div class="flex gap-4 items-start">
+                <div class="info-dot text-xs">i</div>
+                <div>
+                  <div class="font-semibold text-sm">Title <a href="#" class="ml-2 text-blue-600 text-xs">Book Now!</a></div>
+                  <div class="text-[12px] muted mt-1">Body text for whatever you'd like to say. Add main takeaways, points, quotes, anecdotes, or even a very very short story.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="flex gap-4 items-start">
+                <div class="info-dot text-xs">i</div>
+                <div>
+                  <div class="font-semibold text-sm">Title <a href="#" class="ml-2 text-blue-600 text-xs">Book Now!</a></div>
+                  <div class="text-[12px] muted mt-1">Body text for whatever you'd like to say. Add main takeaways, points, quotes, anecdotes, or even a very very short story.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="flex gap-4 items-start">
+                <div class="info-dot text-xs">i</div>
+                <div>
+                  <div class="font-semibold text-sm">Title <a href="#" class="ml-2 text-blue-600 text-xs">Book Now!</a></div>
+                  <div class="text-[12px] muted mt-1">Body text for whatever you'd like to say. Add main takeaways, points, quotes, anecdotes, or even a very very short story.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- nested small 'Profile quick' overlapping the top of center -->
+    <div class="nested window mini">
+      <div class="window-bar text-white" style="padding-left:10px;">
+        <div class="controls">
+          <div class="dot r"></div>
+          <div class="dot y"></div>
+          <div class="dot g"></div>
+        </div>
+        <div style="margin-left:10px;font-size:13px">Profile quick</div>
+      </div>
+      <div style="padding:10px;font-size:13px;color:#6b6b6b;">
+        <div class="flex items-center gap-3">
+          <div class="avatar" style="width:72px;height:72px"></div>
+          <div>
+            <div class="font-semibold">Profile</div>
+            <div class="text-[12px] muted mt-1">Full Name: atmkbf jg<br/>Email: atmkbf.jg@gmail.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

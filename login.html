@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>United Pingdom of Minet — Replica</title>
+
+  <!-- Tailwind (utility helper) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Josefin Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --header: #f8f0e4;
+      --title: #c5552d;
+      --seal: #e3623b;
+      --divider:#bdbdbd;
+      --accent-dark:#c65b36;
+    }
+
+   
+    /* ---------- Login card ---------- */
+    .page-main{
+      max-width:1120px;
+      margin:0 auto;
+      padding:40px 18px 80px; /* moves the card lower like screenshot */
+      box-sizing:border-box;
+    }
+
+    .login-wrap{
+      width:360px;               /* tuned to screenshot proportions */
+      margin:28px auto 0;
+      position:relative;
+    }
+
+    /* offset shadow panel (the reddish panel on right-bottom) */
+    .login-wrap::before{
+      content:"";
+      position:absolute;
+      top:12px;
+      left:12px;
+      right:-12px;
+      bottom:-12px;
+      border-radius:8px;
+      background:var(--accent-dark);
+      z-index:5;
+      transform: translate(14px, 14px);
+    }
+
+    .login-card{
+      position:relative;
+      z-index:10;
+      background:white;
+      border-radius:6px;
+      border:2px solid rgba(0,0,0,0.12);
+      box-shadow: 0 6px 0 rgba(0,0,0,0.06);
+      overflow:visible;
+    }
+
+    /* top orange tab */
+    .login-top{
+      height:36px;
+      background:#f8b76b; /* light orange top bar */
+      border-top-left-radius:6px;
+      border-top-right-radius:6px;
+      border-bottom:3px solid rgba(0,0,0,0.12);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      letter-spacing:2px;
+      font-size:13px;
+      color:#2b1200;
+      border:1px solid rgba(0,0,0,0.18);
+    }
+
+    /* small dark right edge (thin strip to right of top tab) */
+    .login-top::after{
+      content:"";
+      position:absolute;
+      width:12px;
+      height:28px;
+      right:-6px;
+      top:4px;
+      background:#d8673f;
+      border-radius:6px;
+      z-index:3;
+      transform: translateX(6px);
+      box-shadow: 0 4px 0 rgba(0,0,0,0.06);
+    }
+
+    .login-body{
+      padding:20px;
+    }
+
+    label{
+      display:block;
+      font-weight:700;
+      margin-bottom:8px;
+      color:#222;
+    }
+
+    .field{
+      width:100%;
+      display:block;
+      padding:10px 12px;
+      border-radius:6px;
+      border:1px solid rgba(0,0,0,0.08);
+      background:#fff;
+      margin-bottom:16px;
+      font-size:13px;
+      box-sizing:border-box;
+    }
+
+    .btn{
+      display:block;
+      width:100%;
+      padding:10px 14px;
+      border-radius:6px;
+      background:var(--accent-dark);
+      color:white;
+      font-weight:700;
+      border:none;
+      cursor:pointer;
+      font-size:14px;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.06);
+    }
+
+    .forgot{
+      display:inline-block;
+      margin-top:10px;
+      font-size:12px;
+      color:#444;
+      text-decoration:underline;
+      opacity:0.95;
+    }
+
+    /* small responsive tweak so seal stays centered on narrow screens */
+    @media (max-width:420px){
+      .login-wrap{ width:92%; }
+      .seal{ --size:60px; transform:translateX(-50%) translateY(calc(var(--size) / 2 * -1 + 2px)); }
+    }
+  </style>
+
+
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'header': '#f8f0e4',
+            'title': '#c5552d',
+            'seal': '#e3623b',
+          },
+          fontFamily: {
+            josefin: ['"Josefin Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-header">
+  <header class="pt-3 relative">
+    <div class="max-w-7xl  flex justify-between items-center px-2">
+      <!-- Left Section -->
+      <div class="flex items-center gap-3">
+        <!-- Logo -->
+        <div class="w-8 h-8">
+          <img src="images/IMG_1106.png" alt="Minet Logo" class="w-full h-full ml-2 object-contain">
+        </div>
+        <!-- Title + Subtitle -->
+        <div class="flex flex-col leading-none">
+          <h1 class="text-title text-xl font-bold font-josefin tracking-wide whitespace-nowrap">
+            United Pingdom of Minet
+          </h1>
+          <p class="text-gray-600 text-[11px] mt-0.5 font-josefin tracking-wide whitespace-nowrap opacity-95">
+            Your Nation, Online. Safe. Simple. Secure.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider Line -->
+    <div class="w-full h-0.5 bg-[#bdbdbd] mt-3 relative z-0"></div>
+
+    <!-- Center Seal -->
+    <div class="absolute left-1/2 bottom-0 transform -translate-x-1/2 translate-y-1/2 z-10">
+      <div class="w-14 h-14 bg-seal rounded-full flex items-center justify-center shadow-md">
+        <span class="text-white font-bold text-base font-josefin tracking-wide">UPM</span>
+      </div>
+    </div>
+  </header>
+  <main class="page-main">
+    <div class="login-wrap">
+      <!-- colored offset (pseudo) sits behind the white card to create the shifted orange panel -->
+      <div class="login-card">
+        <div class="login-top">LOGIN</div>
+        <div class="login-body">
+          <form>
+            <label for="email">Email</label>
+            <input id="email" class="field" type="email" placeholder="Enter">
+
+            <label for="pwd">Password</label>
+            <input id="pwd" class="field" type="password" placeholder="Enter">
+
+            <button type="submit" class="btn">Login</button>
+
+            <div style="margin-top:8px;">
+              <a href="#" class="forgot">Forgot password?</a>
+            </div>
+         
+          <div style="mt-1">
+              <a href="register.html" class="forgot">Dont't have an account? Register</a>
+            </div>
+             </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

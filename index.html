@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>United Pingdom of Minet</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css?family=Josefin+Sans:700,400&display=swap" rel="stylesheet">
+    <style>
+      body { font-family: 'Josefin Sans', sans-serif; }
+      .header-container {
+        background: #f8f0e4;
+        position: relative;
+        padding-top: 18px;
+        padding-bottom: 0;
+      }
+      .header-row {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        position: relative;
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .header-left {
+        flex: 1;
+        text-align: left;
+        padding-left: 32px;
+        padding-bottom: 12px;
+      }
+      .header-title {
+        font-family: 'Josefin Sans', sans-serif;
+        font-size: 26px;
+        font-weight: bold;
+        color: #c5552d;
+        margin-bottom: 0;
+        letter-spacing: 1px;
+      }
+      .header-subtitle {
+        font-family: 'Josefin Sans', sans-serif;
+        font-size: 11px;
+        color: #555;
+        margin-top: 2px;
+        margin-bottom: 0;
+        letter-spacing: 1px;
+      }
+      .header-logo-container {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: -30px;
+        z-index: 2;
+      }
+      .header-logo {
+        background: #d66a3a;
+        color: white;
+        font-family: 'Josefin Sans', sans-serif;
+        font-weight: bold;
+        font-size: 28px;
+        border-radius: 50%;
+        width: 70px;
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        border: 2px solid #f8f0e4;
+      }
+      .header-divider {
+        width: 100%;
+        height: 0;
+        border-bottom: 2px solid #bdbdbd;
+        position: relative;
+        z-index: 1;
+        margin-top: 18px;
+      }
+      .navbar-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 38px;
+        font-family: 'Josefin Sans', sans-serif;
+        font-weight: bold;
+        font-size: 17px;
+        color: #5c2e00;
+        margin-top: 32px;
+        margin-bottom: 0;
+        padding-bottom: 8px;
+      }
+      .navbar-row a {
+        text-decoration: none;
+        color: #5c2e00;
+        font-weight: bold;
+        padding-bottom: 2px;
+        transition: border-bottom 0.2s;
+      }
+      .navbar-row a:hover {
+        border-bottom: 2px solid #d66a3a;
+      }
+      .navbar-row .signin {
+        background: #ffe7d4;
+        color: #5c2e00;
+        border: 1px solid #d68c1d;
+        border-radius: 5px;
+        padding: 5px 18px;
+        font-size: 15px;
+        font-weight: bold;
+        margin-left: 8px;
+        box-shadow: 0 2px 2px rgba(0,0,0,0.04);
+      }
+      .navbar-row .register {
+        background: #ff4e1a;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        padding: 5px 18px;
+        font-size: 15px;
+        font-weight: bold;
+        margin-left: 8px;
+        box-shadow: 0 2px 2px rgba(0,0,0,0.04);
+      }
+    </style>
+</head>
+<body>
+  <div class="header-container">
+    <div class="header-row">
+      <div class="header-left">
+        <div class="header-title">United Pingdom of Minet</div>
+        <div class="header-subtitle">Your Nation, Online. Safe. Simple. Secure.</div>
+      </div>
+      <div class="header-logo-container">
+        <div class="header-logo">UPM</div>
+      </div>
+    </div>
+    <div class="header-divider"></div>
+    <nav class="navbar-row">
+      <a href="#">Topics</a>
+      <a href="#">Services</a>
+      <a href="#">My Governement</a>
+      <a href="#">People Groups</a>
+      <a href="#">Services</a>
+      <button class="signin" onclick="location.href='login.html'">Sign in</button>
+      <button class="register" onclick="location.href='register.html'">Register</button>
+    </nav>
+  </div>
+</body>
+</html>
